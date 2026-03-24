@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <head>
+  <meta charset="UTF-8">
+  <title>TabZenith - Focus Dashboard</title>
+  <style>
+    body {
+      width: 320px;
+      padding: 18px;
+      font-family: -apple-system, sans-serif;
+      transition: background 0.3s ease;
+    }
+    
+    h3 {
+      margin: 0 0 10px;
+      font-size: 18px;
+    }
+
+    /* MODE DISPLAY */
+    #mode {
+      font-size: 16px;
+      font-weight: bold;
+      margin-bottom: 5px;
+    }
+
+    #reason {
+      font-size: 12px;
+      color: #555;
+      margin-bottom: 12px;
+    }
+
+    /* FOCUS SCORE */
+    .score-container {
+      margin-bottom: 15px;
+    }
+
+    #focusScore {
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    .bar {
+      height: 8px;
+      background: #ddd;
+      border-radius: 5px;
+      overflow: hidden;
+      margin-top: 5px;
+    }
+
+    .bar-fill {
+      height: 100%;
+      width: 50%;
+      background: #4a90e2;
+      transition: width 0.3s ease;
+    }
+
+    /* STATS */
+    .stat {
+      font-size: 13px;
+      margin: 4px 0;
+    }
+
+    .section-title {
+      margin: 14px 0 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #1f3d56;
+    }
+
+    /* BUTTONS */
+    button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 8px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 13px;
+    }
+
+    #simulateChaos {
+      background: #ff5c5c;
+      color: white;
+    }
+
+    #simulateFatigue {
+      background: #f3a43a;
+      color: white;
+    }
+
+    #openLeaderboardSite {
+      background: #3b7ddd;
+      color: white;
+    }
+
+    #reset {
+      background: #4a90e2;
+      color: white;
+    }
+
+    /* SETTINGS (de-emphasized) */
+    .setting {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      margin: 6px 0;
+      opacity: 0.8;
+    }
+
+    .setting input {
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+
+<body>
+  <h3>TabZenith</h3>
+
+  <!-- LIVE STATUS -->
+  <div id="mode">Loading...</div>
+  <div id="reason"></div>
+
+  <!-- FOCUS SCORE -->
+  <div class="score-container">
+    <div>Focus Score</div>
+    <div id="focusScore">--</div>
+    <div class="bar">
+      <div id="scoreBar" class="bar-fill"></div>
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <div id="stats"></div>
+
+  <!-- DEMO BUTTON -->
+  <button id="simulateChaos">⚡ Simulate Chaos</button>
+  <button id="simulateFatigue">😴 Simulate Fatigue</button>
+  <button id="openLeaderboardSite">🏆 Open Salary Leaderboard</button>
+
+  <!-- RESET -->
+  <button id="reset">Reset Session</button>
+
+  <!-- SETTINGS (LOW PRIORITY) -->
+  <div class="section-title">Settings</div>
+
+  <label class="setting">
+    <span>Auto Interventions</span>
+    <input id="toggleAutoInterventions" type="checkbox" />
+  </label>
+
+  <label class="setting">
+    <span>UI Effects</span>
+    <input id="toggleUiEffects" type="checkbox" />
+  </label>
+
+  <label class="setting">
+    <span>Auto Group Tabs</span>
+    <input id="toggleAutoGrouping" type="checkbox" />
+  </label>
+
+  <label class="setting">
+    <span>Speech</span>
+    <input id="toggleAllowSpeech" type="checkbox" />
+  </label>
+
+  <script src="popup.js"></script>
+</body>
+</html>

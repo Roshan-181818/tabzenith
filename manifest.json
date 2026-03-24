@@ -1,0 +1,35 @@
+{
+  "manifest_version": 3,
+  "name": "TabZenith",
+  "version": "1.0.0",
+  "description": "Active intervention for chaotic tab switching",
+
+  "permissions": [
+    "tabs",
+    "storage",
+    "tabGroups",
+    "alarms",
+    "tts",
+    "scripting"
+  ],
+
+  "host_permissions": [
+    "<all_urls>"
+  ],
+
+  "background": {
+    "service_worker": "background.js"
+  },
+
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"]
+    }
+  ],
+
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "TabZenith"
+  }
+}
